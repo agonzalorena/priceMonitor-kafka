@@ -1,0 +1,29 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: PriceMonitorConsumer
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      # El Group ID identifica a este microservicio.
+      # Si escalas a 2 instancias, Kafka repartira la carga entre ellas.
+      group-id: crypto-monitor-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      #value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+
+      # Configuracion especafica para el deserializador de JSON
+      #properties:
+      #  spring.json.trusted.packages: "*" # Permite mapear DTOs de cualquier paquete
+
+      # Si el servicio se apaga, al volver a encender lee desde el ultimo mensaje no leido
+      auto-offset-reset: earliest
+
+  # Configuracion para que los logs sean claros en la consola
+logging:
+  level:
+    org.springframework.kafka: INFO
+    org.apache.kafka: WARN
+    

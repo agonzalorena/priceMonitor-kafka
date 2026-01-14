@@ -1,0 +1,16 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: priceMonitorProducer
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+      # Configuraciones de confiabilidad
+      #acks: 1 # El broker debe confirmar que recibio el mensaje
+      #retries: 3 # Reintentar si hay un fallo temporal
+      properties:
+        spring.json.add.type.headers: false # Evitar agregar headers adicionales
